@@ -69,7 +69,7 @@ using AdjustTokenPrivileges_t =
 #endif
 
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 constexpr usize HugePageSize = usize(1) << 30;
 
@@ -408,6 +408,6 @@ T load_as(const ByteT* buffer) {
     return value;
 }
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish
 
 #endif  // #ifndef MEMORY_H_INCLUDED

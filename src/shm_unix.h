@@ -56,13 +56,13 @@
     #define MADV_COLLAPSE 25
 #endif
 
-namespace Stockfish::shm {
+namespace OutOfStockfish::shm {
 
 namespace detail {
 
 inline void* map_shared(int fd, usize size) noexcept {
 #if defined(__linux__) && !defined(__ANDROID__)
-    return Stockfish::mmap_huge_aligned(size, MAP_SHARED, fd);
+    return OutOfStockfish::mmap_huge_aligned(size, MAP_SHARED, fd);
 #else
     return mmap(nullptr, size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
 #endif
@@ -144,12 +144,12 @@ struct UniqueFd {
 };
 
 struct TempRoot {
-    // /tmp/stockfish-[uid], with appropriate permissions
+    // /tmp/outofstockfish-[uid], with appropriate permissions
     std::string prefix;
 
     static const std::optional<TempRoot>& get_temp_root() {
         static auto temp_root = []() -> std::optional<TempRoot> {
-            auto proposed = std::string("/tmp/stockfish-") + std::to_string(getuid());
+            auto proposed = std::string("/tmp/outofstockfish-") + std::to_string(getuid());
 
             if (mkdir(proposed.c_str(), 0700) == 0)
                 return {{proposed}};
@@ -507,7 +507,7 @@ class SharedMemory {
                     return false;
 #else
                 char temp_path[PATH_MAX];
-                strncpy(temp_path, "/tmp/stockfish_replicated_data.XXXXXX", PATH_MAX);
+                strncpy(temp_path, "/tmp/outofstockfish_replicated_data.XXXXXX", PATH_MAX);
 
                 memfd.reset(mkstemp(temp_path));
                 if (!memfd.is_valid())
@@ -599,6 +599,6 @@ template<typename T>
     return std::nullopt;
 }
 
-}  // namespace Stockfish::shm
+}  // namespace OutOfStockfish::shm
 
 #endif  // #ifndef SHM_UNIX_H_INCLUDED

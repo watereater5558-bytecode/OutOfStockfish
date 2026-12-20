@@ -47,14 +47,14 @@
 
 #include "types.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 namespace fs = std::filesystem;
 
 namespace {
 
 // Version number or dev.
-constexpr std::string_view version = "dev";
+constexpr std::string_view version = "19";
 
 // Our fancy logging facility. The trick here is to replace cin.rdbuf() and
 // cout.rdbuf() with two Tie objects that tie cin and cout to a file stream. We
@@ -127,20 +127,20 @@ class Logger {
 }  // namespace
 
 
-// Returns the full name of the current Stockfish version.
+// Returns the full name of the current OutOfStockfish version.
 //
 // For local dev compiles we try to append the commit SHA and
 // commit date from git. If that fails only the local compilation
 // date is set and "nogit" is specified:
-//      Stockfish dev-YYYYMMDD-SHA
+//      OutOfStockfish dev-YYYYMMDD-SHA
 //      or
-//      Stockfish dev-YYYYMMDD-nogit
+//      OutOfStockfish dev-YYYYMMDD-nogit
 //
 // For releases (non-dev builds) we only include the version number:
-//      Stockfish version
+//      OutOfStockfish version
 std::string engine_version_info() {
     std::stringstream ss;
-    ss << "Stockfish " << version << std::setfill('0');
+    ss << "OutOfStockfish " << version << std::setfill('0');
 
     if constexpr (version == "dev")
     {
@@ -176,7 +176,7 @@ std::string engine_version_info() {
 
 std::string engine_info(bool to_uci) {
     return engine_version_info() + (to_uci ? "\nid author " : " by ")
-         + "the Stockfish developers (see AUTHORS file)";
+         + "the OutOfStockfish developers (see AUTHORS file)";
 }
 
 
@@ -634,4 +634,4 @@ void set_console_utf8() {
 #endif
 }
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish

@@ -28,7 +28,7 @@
 #include "../../types.h"
 #include "../nnue_common.h"
 
-namespace Stockfish::Eval::NNUE::Features {
+namespace OutOfStockfish::Eval::NNUE::Features {
 
 static constexpr IndexType make_pawn_id(Color color, Square square) {
     assert(square >= SQ_A2 && square <= SQ_H7);
@@ -190,4 +190,4 @@ void PP_3Wide::append_changed_indices_both(Square                  white_ksq,
                                    prefetchBase, prefetchStride);
 }
 
-}  // namespace Stockfish::Eval::NNUE::Features
+}  // namespace OutOfStockfish::Eval::NNUE::Features

@@ -49,7 +49,7 @@
 #include "../types.h"
 #include "nnue_common.h"
 
-namespace Stockfish::Eval::NNUE::SIMD {
+namespace OutOfStockfish::Eval::NNUE::SIMD {
 
 #if defined(USE_AVX2)
     #define USE_PAIR_ACTIVATIONS

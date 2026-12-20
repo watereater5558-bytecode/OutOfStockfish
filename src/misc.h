@@ -44,7 +44,7 @@
 #define stringify2(x) #x
 #define stringify(x) stringify2(x)
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 using u64 = std::uint64_t;
 using u32 = std::uint32_t;
@@ -583,6 +583,6 @@ void move_to_front(std::vector<T>& vec, Predicate pred) {
 
 void set_console_utf8();
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish
 
 #endif  // #ifndef MISC_H_INCLUDED

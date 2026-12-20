@@ -28,7 +28,7 @@
 #include "../nnue_common.h"
 #include "../simd.h"
 
-namespace Stockfish::Eval::NNUE::Layers {
+namespace OutOfStockfish::Eval::NNUE::Layers {
 
 // Clipped ReLU
 template<IndexType InDims, int WeightScaleBitsLocal = WeightScaleBits>
@@ -241,6 +241,6 @@ class SqrClippedReLU {
 #endif
 };
 
-}  // namespace Stockfish::Eval::NNUE::Layers
+}  // namespace OutOfStockfish::Eval::NNUE::Layers
 
 #endif  // NNUE_LAYERS_SQR_CLIPPED_RELU_H_INCLUDED

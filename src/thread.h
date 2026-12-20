@@ -32,7 +32,7 @@
 #include "search.h"
 #include "thread_native.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 
 class OptionsMap;
@@ -176,6 +176,6 @@ class ThreadPool {
     }
 };
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish
 
 #endif  // #ifndef THREAD_H_INCLUDED

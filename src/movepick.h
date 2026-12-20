@@ -24,7 +24,7 @@
 #include "movegen.h"
 #include "types.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 class Position;
 
@@ -77,6 +77,6 @@ class MovePicker {
     ExtMove                      moves[MAX_MOVES];
 };
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish
 
 #endif  // #ifndef MOVEPICK_H_INCLUDED

@@ -29,7 +29,7 @@
 extern "C" const struct mach_header_64 _mh_execute_header;
 
     #define DEFINE_BUILD(x) \
-        namespace Stockfish_##x { \
+        namespace OutOfStockfish_##x { \
             extern int main(int argc, char* argv[]); \
         } \
         int entry_##x(int argc, char* argv[]) { \
@@ -41,11 +41,11 @@ extern "C" const struct mach_header_64 _mh_execute_header;
               getsectiondata(&_mh_execute_header, "__DATA", name, &size)); \
             for (unsigned long i = 0; i < size / sizeof(*fns); i++) \
                 fns[i](); \
-            return Stockfish_##x::main(argc, argv); \
+            return OutOfStockfish_##x::main(argc, argv); \
         }
 #else
     #define DEFINE_BUILD(x) \
-        namespace Stockfish_##x { \
+        namespace OutOfStockfish_##x { \
             extern int main(int argc, char* argv[]); \
         } \
         extern "C" void (*__start_##x##_init[])(void); \
@@ -54,7 +54,7 @@ extern "C" const struct mach_header_64 _mh_execute_header;
             unsigned count = __stop_##x##_init - __start_##x##_init; \
             for (unsigned i = 0; i < count; i++) \
                 __start_##x##_init[i](); \
-            return Stockfish_##x::main(argc, argv); \
+            return OutOfStockfish_##x::main(argc, argv); \
         }
 #endif
 

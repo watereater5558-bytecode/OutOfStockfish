@@ -54,7 +54,7 @@
     #include <arm_neon.h>
 #endif
 
-namespace Stockfish::Eval::NNUE {
+namespace OutOfStockfish::Eval::NNUE {
 
 using BiasType         = i16;
 using ThreatWeightType = i8;
@@ -137,6 +137,6 @@ inline void read_little_endian(std::istream& stream, IntType* out, usize count) 
 }
 
 
-}  // namespace Stockfish::Eval::NNUE
+}  // namespace OutOfStockfish::Eval::NNUE
 
 #endif  // #ifndef NNUE_COMMON_H_INCLUDED

@@ -62,7 +62,7 @@ const unsigned int  gEmbeddedNNUESize    = 1;
 #endif
 
 
-namespace Stockfish::Eval::NNUE {
+namespace OutOfStockfish::Eval::NNUE {
 
 namespace fs = std::filesystem;
 
@@ -340,4 +340,4 @@ bool Network::read_parameters(std::istream& stream) {
     return stream && stream.peek() == std::ios::traits_type::eof();
 }
 
-}  // namespace Stockfish::Eval::NNUE
+}  // namespace OutOfStockfish::Eval::NNUE

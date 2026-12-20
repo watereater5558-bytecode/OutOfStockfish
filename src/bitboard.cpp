@@ -18,7 +18,7 @@
 
 #include "bitboard.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 // Returns an ASCII representation of a bitboard suitable
 // to be printed to standard output. Useful for debugging.
@@ -41,4 +41,4 @@ std::string Bitboards::pretty(Bitboard b) {
     return s;
 }
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish

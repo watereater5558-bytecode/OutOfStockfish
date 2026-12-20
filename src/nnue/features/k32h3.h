@@ -27,11 +27,11 @@
 #include "../../types.h"
 #include "../nnue_common.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 class Position;
 }
 
-namespace Stockfish::Eval::NNUE::Features {
+namespace OutOfStockfish::Eval::NNUE::Features {
 
 // Feature K32H3: Combination of the position of own king (32 buckets), a piece-square block (3 states)
 // and piece-square positions. Position mirrored such that king is always on e..h files.
@@ -135,6 +135,6 @@ class K32H3 {
     requires_refresh(const DiffType& diff, Color perspective, int blockBefore, int blockAfter);
 };
 
-}  // namespace Stockfish::Eval::NNUE::Features
+}  // namespace OutOfStockfish::Eval::NNUE::Features
 
 #endif  // #ifndef NNUE_FEATURES_K32H3_H_INCLUDED

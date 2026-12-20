@@ -33,7 +33,7 @@
     #include "misc.h"
 #endif
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 struct NativeThreadOptions {
     bool largeStack{};
@@ -160,6 +160,6 @@ create_native_thread(NativeThreadOptions options, Function&& fun, Args&&... args
 
 #endif  // _MSC_VER
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish
 
 #endif  // #ifndef THREAD_NATIVE_H_INCLUDED

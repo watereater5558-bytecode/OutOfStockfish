@@ -24,10 +24,10 @@
 #include "tune.h"
 #include "uci.h"
 
-using namespace Stockfish;
+using namespace OutOfStockfish;
 
 #ifdef UNIVERSAL_BINARY
-namespace Stockfish {
+namespace OutOfStockfish {
 
 int main(int argc, char* argv[]);  // silence 'no previous declaration'
 
@@ -48,9 +48,9 @@ int main(int argc, char* argv[]) {
 }
 
 #ifdef UNIVERSAL_BINARY
-}  // namespace Stockfish
+}  // namespace OutOfStockfish
 
     #ifdef UNIVERSAL_NEEDS_MAIN_SHIM
-int main(int argc, char* argv[]) { return Stockfish::main(argc, argv); }
+int main(int argc, char* argv[]) { return OutOfStockfish::main(argc, argv); }
     #endif
 #endif

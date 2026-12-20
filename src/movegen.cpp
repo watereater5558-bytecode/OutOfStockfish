@@ -29,7 +29,7 @@
     #include <immintrin.h>
 #endif
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 namespace {
 
@@ -294,4 +294,4 @@ Move* generate<ALL>(const Position& pos, Move* moveList) {
                           : generate<QUIETS>(pos, generate<CAPTURES>(pos, moveList));
 }
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish

@@ -33,11 +33,11 @@
 #include "nnue_feature_transformer.h"
 #include "nnue_misc.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 class Position;
 }
 
-namespace Stockfish::Eval::NNUE {
+namespace OutOfStockfish::Eval::NNUE {
 
 class AccumulatorStack;
 struct AccumulatorCaches;
@@ -111,11 +111,11 @@ class Network {
 };
 
 
-}  // namespace Stockfish::Eval::NNUE
+}  // namespace OutOfStockfish::Eval::NNUE
 
 template<>
-struct std::hash<Stockfish::Eval::NNUE::Network> {
-    Stockfish::usize operator()(const Stockfish::Eval::NNUE::Network& network) const noexcept {
+struct std::hash<OutOfStockfish::Eval::NNUE::Network> {
+    OutOfStockfish::usize operator()(const OutOfStockfish::Eval::NNUE::Network& network) const noexcept {
         return network.get_content_hash();
     }
 };

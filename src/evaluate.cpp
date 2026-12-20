@@ -33,7 +33,7 @@
 #include "uci.h"
 #include "nnue/nnue_accumulator.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 // Applies material and rule50 scaling to the raw NNUE eval
 static Value scale_evaluation(Value nnue, const Position& pos) {
@@ -96,4 +96,4 @@ std::string Eval::trace(Position& pos, const Eval::NNUE::Network& network) {
     return ss.str();
 }
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish

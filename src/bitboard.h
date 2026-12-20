@@ -28,13 +28,13 @@
 #include "types.h"
 #include "misc.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 namespace Bitboards {
 
 std::string pretty(Bitboard b);
 
-}  // namespace Stockfish::Bitboards
+}  // namespace OutOfStockfish::Bitboards
 
 #ifdef USE_AVX512
 // clang-format off
@@ -262,6 +262,6 @@ inline Square pop_lsb(Bitboard& b) {
     return s;
 }
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish
 
 #endif  // #ifndef BITBOARD_H_INCLUDED

@@ -64,7 +64,7 @@
 #ifdef NO_TABLEBASES
 
 // Stubbed out impls
-namespace Stockfish::Tablebases {
+namespace OutOfStockfish::Tablebases {
 
 int MaxCardinality;
 
@@ -91,15 +91,15 @@ Config rank_root_moves(
     return Config{};
 }
 
-}  // namespace Stockfish::Tablebases
+}  // namespace OutOfStockfish::Tablebases
 
 #else
 
-using namespace Stockfish::Tablebases;
+using namespace OutOfStockfish::Tablebases;
 
-int Stockfish::Tablebases::MaxCardinality;
+int OutOfStockfish::Tablebases::MaxCardinality;
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 namespace {
 
@@ -2005,6 +2005,6 @@ Config Tablebases::rank_root_moves(const OptionsMap&            options,
 
     return config;
 }
-}  // namespace Stockfish
+}  // namespace OutOfStockfish
 
 #endif  // NO_TABLEBASES

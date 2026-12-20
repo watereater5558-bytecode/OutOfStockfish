@@ -30,7 +30,7 @@
 #include "../../types.h"
 #include "../nnue_common.h"
 
-namespace Stockfish::Eval::NNUE::Features {
+namespace OutOfStockfish::Eval::NNUE::Features {
 
 #if defined(USE_AVX512ICL)
 void K32H3::write_indices(const std::array<Piece, SQUARE_NB>& oldPieces,
@@ -132,4 +132,4 @@ bool K32H3::requires_refresh(const DiffType& diff,
     return diff.pc == make_piece(perspective, KING) || blockBefore != blockAfter;
 }
 
-}  // namespace Stockfish::Eval::NNUE::Features
+}  // namespace OutOfStockfish::Eval::NNUE::Features

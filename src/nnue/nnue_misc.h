@@ -29,7 +29,7 @@
 #include "nnue_architecture.h"
 #include "../evaluate.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 class Position;
 
@@ -54,7 +54,7 @@ struct AccumulatorCaches;
 
 std::string trace(Position& pos, const Network& network, AccumulatorCaches& caches);
 
-}  // namespace Stockfish::Eval::NNUE
-}  // namespace Stockfish
+}  // namespace OutOfStockfish::Eval::NNUE
+}  // namespace OutOfStockfish
 
 #endif  // #ifndef NNUE_MISC_H_INCLUDED

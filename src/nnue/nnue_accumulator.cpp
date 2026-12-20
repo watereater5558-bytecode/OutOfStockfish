@@ -33,7 +33,7 @@
 #include "nnue_feature_transformer.h"  // IWYU pragma: keep
 #include "simd.h"
 
-namespace Stockfish::Eval::NNUE {
+namespace OutOfStockfish::Eval::NNUE {
 
 using namespace SIMD;
 

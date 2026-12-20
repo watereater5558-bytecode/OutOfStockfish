@@ -23,7 +23,7 @@
 
 #include "types.h"
 
-namespace Stockfish::Zobrist {
+namespace OutOfStockfish::Zobrist {
 
 // constexpr-generated Zobrist constants
 struct Keys {
@@ -65,6 +65,6 @@ inline constexpr auto& castling  = keys.castling;
 
 constexpr Key material(Piece piece, int count) { return psq[piece][8 + count]; }
 
-}  // namespace Stockfish::Zobrist
+}  // namespace OutOfStockfish::Zobrist
 
 #endif  // ZOBRIST_H_INCLUDED

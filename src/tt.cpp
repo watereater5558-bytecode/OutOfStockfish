@@ -32,7 +32,7 @@
 #include "syzygy/tbprobe.h"
 #include "thread.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 
 // TTEntry struct is the 8 bytes transposition table entry, defined as:
@@ -314,4 +314,4 @@ Cluster* TranspositionTable::get_cluster(const Key key) const {
     return &table[mul_hi64(key, clusterCount)];
 }
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish

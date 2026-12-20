@@ -20,7 +20,7 @@
 
 #include "misc.h"
 
-namespace Stockfish::Attacks {
+namespace OutOfStockfish::Attacks {
 
 static constexpr Bitboard line_mask(Square sq, Direction d1, Direction d2) {
     Bitboard mask = 0;
@@ -81,4 +81,4 @@ alignas(64) extern constexpr SquarePairBB inverse_RayPassBB = []() {
     return t;
 }();
 
-}  // namespace Stockfish::Attacks
+}  // namespace OutOfStockfish::Attacks

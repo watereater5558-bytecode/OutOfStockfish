@@ -379,7 +379,7 @@ const std::vector<std::vector<std::string>> BenchmarkPositions = {
 
 }  // namespace
 
-namespace Stockfish::Benchmark {
+namespace OutOfStockfish::Benchmark {
 
 // Builds a list of UCI commands to be run by bench. There
 // are five parameters: TT size in MB, number of search threads that
@@ -525,4 +525,4 @@ BenchmarkSetup setup_benchmark(std::istream& is) {
     return setup;
 }
 
-}  // namespace Stockfish::Benchmark
+}  // namespace OutOfStockfish::Benchmark

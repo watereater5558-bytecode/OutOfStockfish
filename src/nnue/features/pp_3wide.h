@@ -23,11 +23,11 @@
 #include "../../types.h"
 #include "../nnue_common.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 class Position;
 }
 
-namespace Stockfish::Eval::NNUE::Features {
+namespace OutOfStockfish::Eval::NNUE::Features {
 
 class PP_3Wide {
    public:
@@ -63,6 +63,6 @@ class PP_3Wide {
                                             IndexType               prefetchStride = 0);
 };
 
-}  // namespace Stockfish::Eval::NNUE::Features
+}  // namespace OutOfStockfish::Eval::NNUE::Features
 
 #endif  // #ifndef NNUE_FEATURES_PP_3WIDE_INCLUDED

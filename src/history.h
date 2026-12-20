@@ -33,7 +33,7 @@
 #include "misc.h"
 #include "position.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 constexpr int PAWN_HISTORY_BASE_SIZE   = 8192;  // has to be a power of 2
 constexpr int UINT_16_HISTORY_SIZE     = std::numeric_limits<u16>::max() + 1;
@@ -245,6 +245,6 @@ struct SharedHistories {
     usize sizeMinus1, pawnHistSizeMinus1;
 };
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish
 
 #endif  // #ifndef HISTORY_H_INCLUDED

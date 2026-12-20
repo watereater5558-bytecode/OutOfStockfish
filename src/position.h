@@ -33,7 +33,7 @@
 #include "misc.h"
 #include "types.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 struct SharedHistories;
 
@@ -480,6 +480,6 @@ inline void Position::do_move(Move m) {
     do_move(m, gives_check(m), scratchDirties);
 }
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish
 
 #endif  // #ifndef POSITION_H_INCLUDED

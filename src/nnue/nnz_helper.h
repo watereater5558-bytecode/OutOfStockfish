@@ -24,7 +24,7 @@
 #include "nnue_common.h"
 #include "simd.h"
 
-namespace Stockfish::Eval::NNUE {
+namespace OutOfStockfish::Eval::NNUE {
 
 template<usize Dimensions>
 struct NNZInfo {
@@ -166,6 +166,6 @@ struct NNZInfo {
     NNZCursor make_cursor(bool perspective) { return {*this, perspective}; }
 #endif
 };
-}  // namespace Stockfish::Eval::NNUE
+}  // namespace OutOfStockfish::Eval::NNUE
 
 #endif

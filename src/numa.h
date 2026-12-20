@@ -70,7 +70,7 @@ using GetThreadSelectedCpuSetMasks_t = BOOL (*)(HANDLE, PGROUP_AFFINITY, USHORT,
 
 #endif
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 using CpuIndex  = usize;
 using NumaIndex = usize;
@@ -1685,7 +1685,7 @@ inline const NumaConfig& NumaReplicatedBase::get_numa_config() const {
     return context->get_numa_config();
 }
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish
 
 
 #endif  // #ifndef NUMA_H_INCLUDED

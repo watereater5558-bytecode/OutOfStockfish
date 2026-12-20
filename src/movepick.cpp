@@ -27,7 +27,7 @@
 #include "misc.h"
 #include "position.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 enum Stages : i8 {
     TT,
@@ -597,4 +597,4 @@ void MovePicker::skip_quiet_moves() {
         endCur = endBadMoves = endBadCaptures;  // discards current-stage and bad quiet moves
 }
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish

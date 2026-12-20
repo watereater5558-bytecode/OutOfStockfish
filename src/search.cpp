@@ -50,7 +50,7 @@
 #include "uci.h"
 #include "ucioption.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 inline int lmr_divisor(int depth) {
     int d = std::min(depth, 16);
@@ -59,12 +59,12 @@ inline int lmr_divisor(int depth) {
 
 namespace TB = Tablebases;
 
-void syzygy_extend_pv(const OptionsMap&            options,
-                      const Search::LimitsType&    limits,
-                      Stockfish::Position&         root,
-                      Stockfish::Search::RootMove& rootMove,
-                      Value&                       v,
-                      const usize                  multiPV);
+void syzygy_extend_pv(const OptionsMap&                 options,
+                      const Search::LimitsType&         limits,
+                      OutOfStockfish::Position&         root,
+                      OutOfStockfish::Search::RootMove& rootMove,
+                      Value&                            v,
+                      const usize                       multiPV);
 
 using namespace Search;
 
@@ -324,7 +324,7 @@ void Search::Worker::start_searching() {
     Skill   skill =
       Skill(options["Skill Level"], options["UCI_LimitStrength"] ? int(options["UCI_Elo"]) : 0);
 
-    if (!limits.depth && !skill.enabled())
+    if (!worstMode && !limits.depth && !skill.enabled())
         bestThread = threads.get_best_thread()->worker.get();
 
     main_manager()->bestPreviousScore        = bestThread->rootMoves[0].score;
@@ -353,6 +353,8 @@ void Search::Worker::start_searching() {
 bool Search::Worker::iterative_deepening() {
 
     SearchManager* mainThread = (is_mainthread() ? main_manager() : nullptr);
+
+    worstMode = bool(options["Worst Mode"]);
 
     PVMoves pv;
 
@@ -395,8 +397,13 @@ bool Search::Worker::iterative_deepening() {
 
     // When playing with strength handicap enable MultiPV search that we will
     // use behind-the-scenes to retrieve a set of possible moves.
-    if (skill.enabled())
+    if (skill.enabled() && !worstMode)
         multiPV = std::max(multiPV, usize(4));
+
+    // In Worst Mode every root move is searched with a full window, so there
+    // is no point in searching more than one "PV" line.
+    if (worstMode)
+        multiPV = 1;
 
     multiPV = std::min(multiPV, rootMoves.size());
 
@@ -446,6 +453,11 @@ bool Search::Worker::iterative_deepening() {
                 for (pvLast++; pvLast < rootMoves.size(); pvLast++)
                     if (rootMoves[pvLast].tbRank != rootMoves[pvFirst].tbRank)
                         break;
+
+                // Worst Mode ignores tablebase ranking: every legal move is a
+                // candidate for the worst move.
+                if (worstMode)
+                    pvLast = rootMoves.size();
             }
 
             lastIterationIdxPV = rootMoves[pvIdx].previousPV;
@@ -558,7 +570,7 @@ bool Search::Worker::iterative_deepening() {
             continue;
 
         // If the skill level is enabled and time is up, pick a sub-optimal best move
-        if (skill.enabled() && skill.time_to_pick(rootDepth))
+        if (!worstMode && skill.enabled() && skill.time_to_pick(rootDepth))
             skill.pick_best(rootMoves, multiPV);
 
         // Do we have time for the next iteration? Can we stop searching now?
@@ -628,7 +640,7 @@ bool Search::Worker::iterative_deepening() {
     mainThread->previousTimeReduction = timeReduction;
 
     // If the skill level is enabled, swap the best PV line with the sub-optimal one
-    if (skill.enabled())
+    if (!worstMode && skill.enabled())
     {
         Move pick = skill.best ? skill.best : skill.pick_best(rootMoves, multiPV);
         if (pick != rootMoves[0].pv[0])
@@ -663,6 +675,19 @@ bool Search::Worker::iterative_deepening() {
 }
 
 void Search::Worker::search_aspiration_window(Stack* ss, usize multiPV, int searchAgainCounter) {
+    if (worstMode)
+    {
+        // Worst Mode: search every root move with a full window so that each
+        // score is exact, then bring the worst-scoring move to the front.
+        search<Root>(rootPos, ss, -VALUE_INFINITE, VALUE_INFINITE, rootDepth, false);
+
+        if (!threads.stop)
+            std::stable_sort(rootMoves.begin() + pvIdx, rootMoves.begin() + pvLast,
+                             [](const RootMove& a, const RootMove& b) { return a.score < b.score; });
+
+        return;
+    }
+
     // Reset aspiration window starting size
     const Value average = rootMoves[pvIdx].averageScore;
     int         delta   = 5 + threadIdx % 8 + std::abs(rootMoves[pvIdx].meanSquaredScore) / 11172;
@@ -824,9 +849,10 @@ Value Search::Worker::search(
 
     PVMoves pv;
 
-    Move  move, bestMove;
+    Move  move, bestMove, worstMove = Move::none();
     Depth extension, newDepth;
     Value bestValue, value, eval, maxValue, probCutBeta;
+    Value worstValue = VALUE_INFINITE;
     bool  improving, opponentWorsening;
 
     SearchedList capturesSearched;
@@ -1382,7 +1408,7 @@ moves_loop:  // When in check, search starts here
 
         // Step 18. Compute and apply late moves reductions/extensions (LMR)
 
-        if (PvNode || depth > 1)
+        if (!(rootNode && worstMode) && (PvNode || depth > 1))
         {
             // Decrease reduction for PvNodes (*Scaler)
             if (ss->ttPv)
@@ -1469,7 +1495,7 @@ moves_loop:  // When in check, search starts here
         }
 
         // Step 19. Full-depth search when LMR is skipped
-        else if (!PvNode || moveCount > 1)
+        else if (!(rootNode && worstMode) && (!PvNode || moveCount > 1))
         {
             // Increase reduction if ttMove is not present
             if (!ttData.move)
@@ -1483,7 +1509,7 @@ moves_loop:  // When in check, search starts here
         // Step 20. For PV nodes only, do a full PV search on the first move
         // or after a fail high, otherwise let the parent node fail low with
         // value <= alpha and try another move.
-        if (PvNode && (moveCount == 1 || value > alpha))
+        if (PvNode && ((rootNode && worstMode) || moveCount == 1 || value > alpha))
         {
             (ss + 1)->pv = &pv;
             (ss + 1)->pv->clear();
@@ -1497,7 +1523,12 @@ moves_loop:  // When in check, search starts here
                         || ttData.depth > 1)))
                 newDepth = std::max(newDepth, 1);
 
-            value = -search<PV>(pos, ss + 1, -beta, -alpha, newDepth, false);
+            // In Worst Mode every root move is searched with a full window so
+            // that its score is exact and the truly worst move can be chosen.
+            if (rootNode && worstMode)
+                value = -search<PV>(pos, ss + 1, -VALUE_INFINITE, VALUE_INFINITE, newDepth, false);
+            else
+                value = -search<PV>(pos, ss + 1, -beta, -alpha, newDepth, false);
         }
 
         // Step 21. Undo move
@@ -1518,8 +1549,20 @@ moves_loop:  // When in check, search starts here
 
             rm.update_statistics(value, nodes - nodeCount);
 
+            if (rootNode && worstMode)
+            {
+                assert((ss + 1)->pv);
+                rm.update_pv(value, -VALUE_INFINITE, VALUE_INFINITE, selDepth, *(ss + 1)->pv);
+
+                if (value < worstValue)
+                {
+                    worstValue = value;
+                    worstMove  = move;
+                }
+            }
+
             // PV move or new best move?
-            if (moveCount == 1 || value > alpha)
+            else if (moveCount == 1 || value > alpha)
             {
                 assert((ss + 1)->pv);
                 rm.update_pv(value, alpha, beta, selDepth, *(ss + 1)->pv);
@@ -1543,7 +1586,7 @@ moves_loop:  // When in check, search starts here
         int inc = value == bestValue && ss->ply + 2 >= rootDepth && (int(nodes) & 14) == 0
                && !is_win(std::abs(value) + 1);
 
-        if (value + inc > bestValue)
+        if (!(rootNode && worstMode) && value + inc > bestValue)
         {
             bestValue = value;
 
@@ -1586,6 +1629,13 @@ moves_loop:  // When in check, search starts here
     // Adjust best value for fail high cases
     if (!is_decisive(bestValue) && bestValue > beta && !is_decisive(alpha))
         bestValue = (bestValue * depth + beta) / (depth + 1);
+
+    // In Worst Mode the "best" move is the one with the lowest score.
+    if (rootNode && worstMode)
+    {
+        bestValue = worstValue;
+        bestMove  = worstMove;
+    }
 
     // All legal moves have been searched: if there are no legal moves, it
     // must be a mate or a stalemate (just a fail low score if we are in a
@@ -2413,4 +2463,4 @@ bool RootMove::extract_ponder_from_tt(const TranspositionTable& tt, Position& po
 }
 
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish

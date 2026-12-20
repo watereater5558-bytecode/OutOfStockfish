@@ -45,7 +45,7 @@
 
 using std::string;
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 using namespace Attacks;
 
@@ -1882,4 +1882,4 @@ bool Position::pos_is_ok() const {
     return true;
 }
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish

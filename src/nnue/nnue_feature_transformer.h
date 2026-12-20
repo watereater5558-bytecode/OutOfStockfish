@@ -34,7 +34,7 @@
 #include "nnue_common.h"
 #include "simd.h"
 
-namespace Stockfish::Eval::NNUE {
+namespace OutOfStockfish::Eval::NNUE {
 
 // Divide a byte region of size TotalSize to chunks of size
 // BlockSize, and permute the blocks by a given order
@@ -376,12 +376,12 @@ class FeatureTransformer {
     alignas(CacheLineSize) ThreatAndPpWeightArray threatAndPpWeights;
 };
 
-}  // namespace Stockfish::Eval::NNUE
+}  // namespace OutOfStockfish::Eval::NNUE
 
 template<>
-struct std::hash<Stockfish::Eval::NNUE::FeatureTransformer> {
-    Stockfish::usize
-    operator()(const Stockfish::Eval::NNUE::FeatureTransformer& ft) const noexcept {
+struct std::hash<OutOfStockfish::Eval::NNUE::FeatureTransformer> {
+    OutOfStockfish::usize
+    operator()(const OutOfStockfish::Eval::NNUE::FeatureTransformer& ft) const noexcept {
         return ft.get_content_hash();
     }
 };

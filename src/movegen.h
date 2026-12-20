@@ -24,7 +24,7 @@
 #include "misc.h"
 #include "types.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 class Position;
 
@@ -67,6 +67,6 @@ struct MoveList {
     Move moveList[MAX_MOVES], *last;
 };
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish
 
 #endif  // #ifndef MOVEGEN_H_INCLUDED

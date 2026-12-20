@@ -37,7 +37,7 @@
     #include <cstdlib>  // _byteswap_uint64()
 #endif
 
-namespace Stockfish::Attacks {
+namespace OutOfStockfish::Attacks {
 
 inline Bitboard byteswap_bb(Bitboard b) {
 #if defined(_MSC_VER) && !defined(__clang__)
@@ -269,6 +269,6 @@ sf_always_inline Bitboard attacks_bb(PieceType pt, Square s, Bitboard occupied) 
     }
 }
 
-}  // namespace Stockfish::Attacks
+}  // namespace OutOfStockfish::Attacks
 
 #endif  // #ifndef ATTACKS_H_INCLUDED

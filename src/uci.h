@@ -28,7 +28,7 @@
 #include "misc.h"
 #include "search.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 class Position;
 class Move;
@@ -81,6 +81,6 @@ class UCIEngine {
     [[noreturn]] void terminate_on_critical_error(const std::string& message);
 };
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish
 
 #endif  // #ifndef UCI_H_INCLUDED

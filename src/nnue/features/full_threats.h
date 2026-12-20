@@ -23,11 +23,11 @@
 #include "../../types.h"
 #include "../nnue_common.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 class Position;
 }
 
-namespace Stockfish::Eval::NNUE::Features {
+namespace OutOfStockfish::Eval::NNUE::Features {
 
 // Pawn diagonal threats only target knights and rooks (pawn-pawn relationships
 // are handled by the PP_3Wide feature set), so pawns have 4 valid targets.
@@ -84,6 +84,6 @@ class FullThreats {
                                             IndexType               prefetchStride = 0);
 };
 
-}  // namespace Stockfish::Eval::NNUE::Features
+}  // namespace OutOfStockfish::Eval::NNUE::Features
 
 #endif  // #ifndef NNUE_FEATURES_FULL_THREATS_INCLUDED

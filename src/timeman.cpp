@@ -26,7 +26,7 @@
 #include "types.h"
 #include "ucioption.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 TimePoint TimeManagement::optimum() const { return optimumTime; }
 TimePoint TimeManagement::maximum() const { return maximumTime; }
@@ -165,4 +165,4 @@ void TimeManagement::init(Search::LimitsType& limits,
         optimumTime += optimumTime / 4;
 }
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish

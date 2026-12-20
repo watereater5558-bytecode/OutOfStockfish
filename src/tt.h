@@ -25,7 +25,7 @@
 #include "memory.h"
 #include "types.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 class ThreadPool;
 struct Cluster;
@@ -120,6 +120,6 @@ class TranspositionTable {
     u8 generation8 = 0;
 };
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish
 
 #endif  // #ifndef TT_H_INCLUDED

@@ -31,7 +31,7 @@
 #include "../../types.h"
 #include "../nnue_common.h"
 
-namespace Stockfish::Eval::NNUE::Features {
+namespace OutOfStockfish::Eval::NNUE::Features {
 
 struct alignas(64) ThreatLUTs {
     // [attacker][attacked][from < to]
@@ -253,4 +253,4 @@ void FullThreats::append_changed_indices_both(Square                  white_ksq,
     }
 }
 
-}  // namespace Stockfish::Eval::NNUE::Features
+}  // namespace OutOfStockfish::Eval::NNUE::Features

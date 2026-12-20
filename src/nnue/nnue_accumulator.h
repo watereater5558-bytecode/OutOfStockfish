@@ -30,11 +30,11 @@
 #include "nnue_architecture.h"
 #include "nnue_common.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 class Position;
 }
 
-namespace Stockfish::Eval::NNUE {
+namespace OutOfStockfish::Eval::NNUE {
 
 class FeatureTransformer;
 
@@ -155,6 +155,6 @@ class AccumulatorStack {
     usize                                 size = 1;
 };
 
-}  // namespace Stockfish::Eval::NNUE
+}  // namespace OutOfStockfish::Eval::NNUE
 
 #endif  // NNUE_ACCUMULATOR_H_INCLUDED

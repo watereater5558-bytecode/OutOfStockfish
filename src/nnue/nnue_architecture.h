@@ -34,7 +34,7 @@
 #include "nnue_common.h"
 #include "nnz_helper.h"
 
-namespace Stockfish::Eval::NNUE {
+namespace OutOfStockfish::Eval::NNUE {
 
 // Input features used in evaluation function
 using ThreatFeatureSet = Features::FullThreats;
@@ -148,12 +148,12 @@ struct NetworkArchitecture {
     }
 };
 
-}  // namespace Stockfish::Eval::NNUE
+}  // namespace OutOfStockfish::Eval::NNUE
 
 template<>
-struct std::hash<Stockfish::Eval::NNUE::NetworkArchitecture> {
-    Stockfish::usize
-    operator()(const Stockfish::Eval::NNUE::NetworkArchitecture& arch) const noexcept {
+struct std::hash<OutOfStockfish::Eval::NNUE::NetworkArchitecture> {
+    OutOfStockfish::usize
+    operator()(const OutOfStockfish::Eval::NNUE::NetworkArchitecture& arch) const noexcept {
         return arch.get_content_hash();
     }
 };

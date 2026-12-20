@@ -23,7 +23,7 @@
 
 #include "types.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 class Position;
 
@@ -49,6 +49,6 @@ Value evaluate(const NNUE::Network&           network,
                Eval::NNUE::AccumulatorCaches& caches);
 }  // namespace Eval
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish
 
 #endif  // #ifndef EVALUATE_H_INCLUDED

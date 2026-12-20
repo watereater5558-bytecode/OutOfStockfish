@@ -24,7 +24,7 @@
 
 #include "misc.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 class OptionsMap;
 enum Color : u8;
@@ -68,6 +68,6 @@ class TimeManagement {
     i64  cyclicBudget      = 0;
 };
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish
 
 #endif  // #ifndef TIMEMAN_H_INCLUDED

@@ -41,7 +41,7 @@
 #include "timeman.h"
 #include "types.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 // Different node types, used as a template parameter
 enum NodeType {
@@ -301,7 +301,7 @@ class SearchManager {
                    const TranspositionTable& tt,
                    Depth                     depth);
 
-    Stockfish::TimeManagement tm;
+    OutOfStockfish::TimeManagement tm;
     double                    originalTimeAdjust;
     int                       callsCnt;
     std::atomic_bool          ponder;
@@ -387,6 +387,7 @@ class Worker {
     RootMoves rootMoves;
     Depth     rootDepth;
     bool      seekMate = false;
+    bool      worstMode = false;
 
     PVMoves lastIterationIdxPV;
 
@@ -407,7 +408,7 @@ class Worker {
     Eval::NNUE::AccumulatorStack  accumulatorStack;
     Eval::NNUE::AccumulatorCaches refreshTable;
 
-    friend class Stockfish::ThreadPool;
+    friend class OutOfStockfish::ThreadPool;
     friend class SearchManager;
 };
 
@@ -419,6 +420,6 @@ struct ConthistBonus {
 
 }  // namespace Search
 
-}  // namespace Stockfish
+}  // namespace OutOfStockfish
 
 #endif  // #ifndef SEARCH_H_INCLUDED

@@ -34,12 +34,12 @@
     #include <unistd.h>
 
 // Must be kept in sync with patch_x86_slice.sh
-extern const volatile Stockfish::u64 gUniversalNNUEOffset = 0xCAFE0FF5E70FF5E7ULL;
-extern const volatile Stockfish::u64 gUniversalNNUESize   = 0xCAFE512ECAFE512EULL;
+extern const volatile OutOfStockfish::u64 gUniversalNNUEOffset = 0xCAFE0FF5E70FF5E7ULL;
+extern const volatile OutOfStockfish::u64 gUniversalNNUESize   = 0xCAFE512ECAFE512EULL;
 
 static const unsigned char* map_embedded_nnue() {
     char           path[PATH_MAX];
-    Stockfish::u32 len = sizeof(path);
+    OutOfStockfish::u32 len = sizeof(path);
     if (_NSGetExecutablePath(path, &len) != 0)
         return nullptr;
 
@@ -51,9 +51,9 @@ static const unsigned char* map_embedded_nnue() {
         return nullptr;
 
     // Align down to page size for mmap
-    const Stockfish::u64 pageSize = Stockfish::u64(sysconf(_SC_PAGESIZE));
-    const Stockfish::u64 base     = gUniversalNNUEOffset & ~(pageSize - 1);
-    const Stockfish::u64 pad      = gUniversalNNUEOffset - base;
+    const OutOfStockfish::u64 pageSize = OutOfStockfish::u64(sysconf(_SC_PAGESIZE));
+    const OutOfStockfish::u64 base     = gUniversalNNUEOffset & ~(pageSize - 1);
+    const OutOfStockfish::u64 pad      = gUniversalNNUEOffset - base;
 
     void* p =
       mmap(nullptr, size_t(gUniversalNNUESize + pad), PROT_READ, MAP_PRIVATE, fd, off_t(base));

@@ -28,7 +28,7 @@
 #endif
 
 #define DEFINE_BUILD(x) \
-    namespace Stockfish_##x { \
+    namespace OutOfStockfish_##x { \
         extern int main(int argc, char* argv[]); \
     } \
     extern "C" void (*__start_##x##_init[])(void); \
@@ -37,7 +37,7 @@
         unsigned count = __stop_##x##_init - __start_##x##_init; \
         for (unsigned i = 0; i < count; i++) \
             __start_##x##_init[i](); \
-        return Stockfish_##x::main(argc, argv); \
+        return OutOfStockfish_##x::main(argc, argv); \
     }
 
 DEFINE_BUILD(armv8)

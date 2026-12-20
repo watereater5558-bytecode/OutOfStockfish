@@ -43,7 +43,7 @@
 #include "uci.h"
 #include "ucioption.h"
 
-namespace Stockfish {
+namespace OutOfStockfish {
 
 namespace NN = Eval::NNUE;
 
@@ -104,6 +104,8 @@ Engine::Engine(std::optional<std::filesystem::path> path) :
 
     options.add("Skill Level", Option(20, 0, 20));
 
+    options.add("Worst Mode", Option(true));
+
     options.add("Move Overhead", Option(10, 0, 5000));
 
     options.add("nodestime", Option(0, 0, 10000));
@@ -113,8 +115,8 @@ Engine::Engine(std::optional<std::filesystem::path> path) :
     options.add("UCI_LimitStrength", Option(false));
 
     options.add("UCI_Elo",
-                Option(Stockfish::Search::Skill::LowestElo, Stockfish::Search::Skill::LowestElo,
-                       Stockfish::Search::Skill::HighestElo));
+                Option(OutOfStockfish::Search::Skill::LowestElo, OutOfStockfish::Search::Skill::LowestElo,
+                       OutOfStockfish::Search::Skill::HighestElo));
 
     options.add("UCI_ShowWDL", Option(false));
 
